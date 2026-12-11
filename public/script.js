@@ -241,6 +241,15 @@ function createVehicleCard(vehicle) {
     const price = document.createElement("strong");
     price.textContent = currencyFormatter.format(Number(vehicle.preco));
 
+    const csrfToken = document.querySelector('meta[name="vm-csrf-token"]')?.content || "";
+    const csrfField = () => {
+        const field = document.createElement("input");
+        field.type = "hidden";
+        field.name = "csrf_token";
+        field.value = csrfToken;
+        return field;
+    };
+
     const addToCart = document.createElement("form");
     addToCart.className = "add-to-cart";
     addToCart.method = "post";
@@ -290,9 +299,9 @@ function createVehicleCard(vehicle) {
     buyButton.textContent = "Comprar agora";
     buyButton.setAttribute("aria-label", `Comprar ${vehicle.nome} sem adicionar ao carrinho`);
     buyButton.disabled = estoque < 1;
-    buyNow.append(directAction, directVehicleId, buyButton);
+    buyNow.append(csrfField(), directAction, directVehicleId, buyButton);
 
-    addToCart.append(action, vehicleId, addButton);
+    addToCart.append(csrfField(), action, vehicleId, addButton);
     const actions = document.createElement("div");
     actions.className = "vehicle-actions";
     actions.append(buyNow, addToCart);

@@ -8,7 +8,8 @@ require_once __DIR__ . '/authservice.php';
 require_once __DIR__ . '/carrinhorepository.php';
 
 // Inicia a sessão
-session_start();
+require_once __DIR__ . '/seguranca.php';
+vm_iniciar_sessao();
 require_once __DIR__ . '/authsession.php';
 validar_sessao_usuario();
 
@@ -18,12 +19,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = trim($_POST['email'] ?? '');
     $senha = trim($_POST['senha'] ?? '');
 
-    if (!empty($email) && !empty($senha)) {
+    $bloqueioSegundos = (!empty($email) && !empty($senha))
+        ? vm_login_bloqueio_segundos($email)
+        : 0;
+
+    if ($bloqueioSegundos > 0) {
+        http_response_code(429);
+        $mensagem = 'Muitas tentativas de login. Aguarde '
+            . (int) ceil($bloqueioSegundos / 60)
+            . ' minuto(s) e tente novamente.';
+    } elseif (!empty($email) && !empty($senha)) {
         try {
             $authService = new AuthService();
             $usuario = $authService->validateCredentials($email, $senha);
 
             if ($usuario) {
+                vm_login_limpar_falhas($email);
                 session_regenerate_id(true);
                 $_SESSION['usuario_id'] = $usuario['id'];
                 $_SESSION['usuario_email'] = $usuario['email'];
@@ -61,6 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 exit();
             }
 
+            vm_login_registrar_falha($email);
             $mensagem = "E-mail ou senha incorretos.";
         } catch (RuntimeException $erro) {
             error_log($erro->getMessage());

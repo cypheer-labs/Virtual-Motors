@@ -1,8 +1,7 @@
 <?php
 
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
-}
+require_once __DIR__ . '/seguranca.php';
+vm_iniciar_sessao();
 
 require_once __DIR__ . '/authsession.php';
 validar_sessao_usuario();
@@ -135,7 +134,10 @@ $headerAvaliacoes = $headerBasePath . 'src/avaliacao.php';
                             href="<?= htmlspecialchars($headerCompras, ENT_QUOTES, 'UTF-8') ?>"
                             <?= !empty($headerPaginaCompras) ? 'aria-current="page"' : '' ?>
                         >Minhas compras</a>
-                        <a class="logout-link" href="<?= htmlspecialchars($headerLogout, ENT_QUOTES, 'UTF-8') ?>">Sair</a>
+                        <form method="post" action="<?= htmlspecialchars($headerLogout, ENT_QUOTES, 'UTF-8') ?>" style="margin:0">
+                            <?= vm_csrf_campo() ?>
+                            <button class="logout-link" type="submit" style="background:none;border:0;padding:0;cursor:pointer;font:inherit">Sair</button>
+                        </form>
                     </div>
                 </details>
                 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" title="Ativar modo escuro">☾</button>
@@ -152,3 +154,6 @@ $headerAvaliacoes = $headerBasePath . 'src/avaliacao.php';
         <button class="menu-button" id="menuButton" aria-label="Abrir menu" type="button">☰</button>
     </div>
 </header>
+<div role="note" style="background:#fff3cd;color:#664d03;text-align:center;padding:8px 16px;font-size:14px">
+    Projeto acadêmico e demonstrativo: catálogo, preços e pedidos são fictícios, sem vendas ou pagamentos reais.
+</div>

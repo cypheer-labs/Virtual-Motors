@@ -10,9 +10,8 @@ require_once __DIR__ . '/pedidorepository.php';
 require_once __DIR__ . '/userrepository.php';
 require_once __DIR__ . '/authsession.php';
 
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
-}
+require_once __DIR__ . '/seguranca.php';
+vm_iniciar_sessao();
 
 $sessaoValida = validar_sessao_usuario();
 $idSessao = filter_var($_SESSION['usuario_id'] ?? null, FILTER_VALIDATE_INT);

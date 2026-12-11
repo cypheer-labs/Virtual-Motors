@@ -10,7 +10,8 @@ require_once __DIR__ . '/carrorepository.php';
 require_once __DIR__ . '/userrepository.php';
 require_once __DIR__ . '/authsession.php';
 
-session_start();
+require_once __DIR__ . '/seguranca.php';
+vm_iniciar_sessao();
 
 if (!validar_sessao_usuario()) {
     header('Location: login.php');

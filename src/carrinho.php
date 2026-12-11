@@ -8,7 +8,8 @@ require_once __DIR__ . '/carrorepository.php';
 require_once __DIR__ . '/carrinhorepository.php';
 require_once __DIR__ . '/authsession.php';
 
-session_start();
+require_once __DIR__ . '/seguranca.php';
+vm_iniciar_sessao();
 
 validar_sessao_usuario();
 
@@ -43,6 +44,13 @@ $mensagem = $_SESSION['virtual_motors_carrinho_mensagem'] ?? '';
 unset($_SESSION['virtual_motors_carrinho_mensagem']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!vm_csrf_valido()) {
+        $_SESSION['virtual_motors_carrinho_mensagem'] =
+            'Não foi possível validar o envio. Atualize a página e tente novamente.';
+        header('Location: carrinho.php');
+        exit;
+    }
+
     $acao = $_POST['acao'] ?? '';
 
     $compraAdicionada = false;
@@ -215,6 +223,7 @@ $totalCarrinho = 0;
             </div>
         <?php else : ?>
             <form id="atualizar-carrinho" method="post" action="carrinho.php">
+                <?= vm_csrf_campo() ?>
                 <input type="hidden" name="acao" value="atualizar">
             </form>
 
@@ -256,6 +265,7 @@ $totalCarrinho = 0;
                             <div class="cart-item-right">
                                 <strong class="cart-item-price">R$ <?= number_format($subtotal, 2, ',', '.') ?></strong>
                                 <form method="post" action="carrinho.php">
+                                    <?= vm_csrf_campo() ?>
                                     <input type="hidden" name="acao" value="remover">
                                     <input type="hidden" name="id_carro" value="<?= $idCarro ?>">
                                     <button class="btn-remove" type="submit" aria-label="Remover <?= htmlspecialchars($veiculo['nome'], ENT_QUOTES, 'UTF-8') ?>">Remover</button>

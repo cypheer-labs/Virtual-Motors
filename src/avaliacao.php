@@ -6,7 +6,8 @@ require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/avaliacaorepository.php';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
+    require_once __DIR__ . '/seguranca.php';
+vm_iniciar_sessao();
 }
 
 $idUsuario = filter_var($_SESSION['usuario_id'] ?? null, FILTER_VALIDATE_INT);

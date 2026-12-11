@@ -6,7 +6,8 @@ require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/carrorepository.php';
 require_once __DIR__ . '/authsession.php';
 
-session_start();
+require_once __DIR__ . '/seguranca.php';
+vm_iniciar_sessao();
 
 if (!validar_sessao_usuario() && empty($_GET['visualizacao'])) {
     header('Location: login.php');
@@ -21,6 +22,17 @@ $chaveCarrinho = 'virtual_motors_carrinho';
 $chaveCompraDireta = 'virtual_motors_compra_direta';
 $compraDireta = false;
 $idCarroDireto = null;
+
+if (
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+    && ($_POST['acao'] ?? '') === 'comprar_direto'
+    && !vm_csrf_valido()
+) {
+    $_SESSION['virtual_motors_carrinho_mensagem'] =
+        'Não foi possível validar o envio. Atualize a página e tente novamente.';
+    header('Location: carrinho.php');
+    exit;
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'comprar_direto') {
     $idCarroDireto = filter_var($_POST['id_carro'] ?? '', FILTER_VALIDATE_INT);

@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/src/seguranca.php';
+vm_iniciar_sessao();
 require_once __DIR__ . '/src/authsession.php';
 validar_sessao_usuario();
 ?>
@@ -11,6 +12,7 @@ validar_sessao_usuario();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
+    <meta name="vm-csrf-token" content="<?= htmlspecialchars(vm_csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
 
     <title>Virtual Motors | Veículos Premium</title>
 

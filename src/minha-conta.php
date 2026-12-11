@@ -8,9 +8,8 @@ require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/userrepository.php';
 require_once __DIR__ . '/authsession.php';
 
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
-}
+require_once __DIR__ . '/seguranca.php';
+vm_iniciar_sessao();
 
 try {
     $sessaoValida = validar_sessao_usuario();
