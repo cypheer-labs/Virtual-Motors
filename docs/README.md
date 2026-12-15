@@ -47,7 +47,6 @@ O sistema tem finalidade educacional e não processa pagamentos reais.
 - Cadastro, edição e remoção de veículos pelo painel administrativo.
 - Upload e exibição das imagens dos veículos.
 - Integração entre front-end, back-end e banco de dados.
-- Análise estática e padronização de código com PHPStan e PHP_CodeSniffer.
 - Validação do fluxo de compra e do histórico de compras.
 
 Os estados devem ser atualizados conforme cada funcionalidade for testada e integrada à branch principal.
@@ -85,8 +84,6 @@ Os estados devem ser atualizados conforme cada funcionalidade for testada e inte
 
 - Composer para gerenciamento de dependências.
 - Autoload PSR-4 para organização de classes.
-- PHPStan para análise estática.
-- PHP_CodeSniffer para verificação de padrões de código.
 
 ---
 
@@ -122,7 +119,6 @@ A branch principal deve conter a versão integrada e revisada do projeto. Os nom
 - **Banco de dados:** MySQL ou MariaDB.
 - **Dependências:** Composer.
 - **Envio de e-mails:** PHPMailer e SMTP.
-- **Qualidade de código:** PHPStan e PHP_CodeSniffer.
 
 ### Estrutura do projeto
 

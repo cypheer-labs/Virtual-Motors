@@ -159,13 +159,11 @@ As páginas administrativas usam `admin/admin.css`; as demais compartilham
 | Arquivo | Finalidade |
 | --- | --- |
 | `index.php` | Entrada e página inicial: inclui cabeçalho e carrega o catálogo. |
-| `composer.json` | Dependências PHP e comandos de PHPStan/PHPCS. |
+| `composer.json` | Dependência PHPMailer usada pelo protótipo de e-mail. |
 | `composer.lock` | Versões exatas das dependências Composer. |
 | `CODEOWNERS` | Responsáveis por revisar arquivos no GitHub. |
 | `.gitattributes` | Regras de normalização de arquivos, incluindo finais de linha PHP. |
 | `.gitignore` | Ignora dependências instaladas e configurações/segredos locais. |
-| `phpcs.xml` | Configura o padrão PSR-12 para o PHPCS. |
-| `phpstan.neon` | Configura a análise estática PHPStan. |
 | `LICENSE` | Licença do projeto. |
 | `test.php` | Protótipo isolado para testar envio de e-mail; não faz parte do cadastro nem usa o banco. |
 
@@ -196,7 +194,6 @@ As páginas administrativas usam `admin/admin.css`; as demais compartilham
 | `conexao.php` | Wrapper legado da conexão PDO; as páginas atuais usam `Database` diretamente. |
 | `consulta_cep.php` | Endpoint JSON que consulta ViaCEP. |
 | `database.php` | Seleção da configuração e conexão PDO do aplicativo. |
-| `gtm.php` | Inclusão do trecho de Google Tag Manager nas páginas. |
 | `header.php` | Cabeçalho, navegação, menu de usuário e atalhos compartilhados. |
 | `login.php` | Formulário de login e inicialização da sessão. |
 | `logout.php` | Encerramento da sessão e retorno à página inicial. |
@@ -281,14 +278,11 @@ As versões preenchidas dessas configurações são privadas e ignoradas pelo Gi
 | `docs/deployment/ftp-sftp/sftp.json.example` | Modelo de configuração de SFTP, sem substituir credenciais privadas. |
 | `docs/Figma-Prototype/` | Referências visuais: imagens de carrinho, checkout, catálogo e login, além de `e-commerce.svg`. |
 | `docs/UML Diagram.png` e `docs/UML SQL.png` | Diagramas UML e de banco de dados. |
-| `.github/workflows/php-ci.yml` | CI: Composer, auditoria de dependências, sintaxe, PHPStan e PHPCS. |
-| `.github/workflows/codeql.yml` | Análise CodeQL do JavaScript/TypeScript. |
 
 ### Dependências e configuração local do editor
 
-- `vendor/` contém dependências Composer instaladas, incluindo PHPMailer,
-  PHPStan e PHP_CodeSniffer; não é código próprio da aplicação e não deve ser
-  editado manualmente.
+- `vendor/` contém dependências Composer instaladas, incluindo PHPMailer; não é
+  código próprio da aplicação e não deve ser editado manualmente.
 - `.vscode/sftp.json` é uma configuração local ignorada pelo Git. Não a
   compartilhe: configurações de publicação podem conter credenciais.
 
